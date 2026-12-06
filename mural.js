@@ -5,7 +5,7 @@ let token='', papel='', offset=0;
 const url=projeto.replace(/\/$/,'');
 const confere=/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)&&chavePublica.startsWith('sb_publishable_');
 function limpar(){
-  token='';papel='';el('confirmar').close('cancelar');esvaziar();el('editor').close();fecharZoom();el('filtros').reset();filtro='';consulta++;el('nova').reset();opcoes();el('login').reset();
+  token='';papel='';el('confirmar').close('cancelar');esvaziar();el('editor').close();fecharZoom();redefinirFiltros();filtro='';consulta++;el('nova').reset();opcoes();el('login').reset();
   el('sair').hidden=true;el('acervo').hidden=true;el('entrada').hidden=false;el('login').hidden=false;
 }
 async function api(path,method='GET',data){
@@ -86,6 +86,7 @@ function cobrir(area,id){
   };
 }
 function montarMemoria(card,m){
+  if(!m.ocultar_foto&&!m.foto)card.className='bilhete';
   if(m.ocultar_foto||m.foto){
     const area=criar('div');
     card.append(area);
@@ -131,12 +132,16 @@ el('adicionar').onclick=()=>{
 el('fecharEditor').onclick=()=>el('editor').close();
 
 // Distribui as próximas memórias na coluna mais curta, em ordem de leitura.
+function quantidadeColunas(largura){
+  if(largura<310)return 1;
+  return Math.max(2,Math.floor((largura+16)/246));
+}
 function organizar(){
   const largura=lista.clientWidth;
   if(!largura)return;
-  const colunas=largura<580?1:largura<900?2:3;
-  const espaco=18;
-  const tamanho=(largura-espaco*(colunas-1))/colunas;
+  const espaco=largura<600?10:16;
+  const colunas=Math.min(lista.children.length || 1, quantidadeColunas(largura));
+  const tamanho=Math.min(540,(largura-espaco*(colunas-1))/colunas);
   const alturas=Array(colunas).fill(0);
   const filhos=Array.from(lista.children);
   for(const item of filhos)item.style.width=tamanho+'px';
@@ -158,7 +163,18 @@ function esvaziar(){
   lista.replaceChildren();
   lista.style.height='0px';
   el('mais').hidden=true;
+  el('carregando').hidden=true;
 }
+function alterarPainel(aberto){
+  el('filtros').hidden=!aberto;
+  el('periodo').setAttribute('aria-expanded',String(aberto));
+}
+function redefinirFiltros(){
+  el('filtros').reset();
+  el('periodo').textContent='Filtrar por data';
+  alterarPainel(false);
+}
+el('periodo').onclick=()=>alterarPainel(el('filtros').hidden);
 function datas(inicio,fim){
   if(inicio && fim && inicio>fim)throw Error('A data final precisa ser igual ou posterior à inicial.');
   const parametros=new URLSearchParams();
@@ -168,11 +184,13 @@ function datas(inicio,fim){
 }
 enviar('filtros',async dados=>{
   filtro=datas(dados.get('inicio'),dados.get('fim'));
+  el('periodo').textContent=filtro?'Data filtrada ▾':'Filtrar por data';
+  alterarPainel(false);
   status('');
   await listar(true);
 });
 el('limpar').onclick=async()=>{
-  el('filtros').reset();
+  redefinirFiltros();
   filtro='';
   status('');
   try{await listar(true)}catch(e){status(e.message)}
@@ -181,6 +199,9 @@ async function listar(inicio){
   const numero=++consulta;
   const base=inicio?0:offset;
   if(inicio)esvaziar();
+  el('carregando').hidden=false;
+  el('mais').hidden=true;
+  try{
   const caminho='/rest/v1/guardado_acervo?select=id,dia,texto,criado,foto,ocultar_foto&order=dia.desc,criado.desc,id.desc&limit=4&offset='+base;
   const rows=await api(caminho+(filtro?'&'+filtro:''));
   if(!token||numero!==consulta)return;
@@ -198,7 +219,12 @@ async function listar(inicio){
           await listar(true);
         }catch(e){status(e.message)}finally{btn.disabled=false}
       };
-      card.append(btn);
+      const menu=criar('details');
+      menu.className='opcoes-card';
+      const abrir=criar('summary','•••');
+      abrir.setAttribute('aria-label','Opções da memória');
+      menu.append(abrir,btn);
+      card.append(menu);
     }
     lista.append(card);
     observador.observe(card);
@@ -207,8 +233,19 @@ async function listar(inicio){
     lista.append(criar('p',filtro?'Nenhuma memória nesse período.':'O acervo está vazio. Adicione a primeira memória.'));
   }
   offset=base+rows.length;
-  el('mais').hidden=rows.length<4;
   organizar();
+  if(rows.length===4 && offset<quantidadeColunas(lista.clientWidth)*2){
+    return await listar(false);
+  }
+  el('mais').hidden=rows.length<4;
+  }catch(erro){
+    if(numero!==consulta)return;
+    offset=base;
+    el('mais').hidden=false;
+    throw erro;
+  }finally{
+    if(numero===consulta)el('carregando').hidden=true;
+  }
 }
 el('mais').onclick=async()=>{
   el('mais').disabled=true;
@@ -224,9 +261,17 @@ enviar('nova',async f=>{
   opcoes();
   preencherData();
   el('editor').close();
-  el('filtros').reset();
+  redefinirFiltros();
   filtro='';
   status('Memória publicada.');
   await listar(true);
+});
+document.addEventListener('click',e=>{
+  for(const menu of lista.querySelectorAll('details[open]')){
+    if(!menu.contains(e.target))menu.open=false;
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')for(const menu of lista.querySelectorAll('details[open]'))menu.open=false;
 });
 if(!confere)status('Aguardando configuração do projeto Supabase.');

@@ -17,15 +17,6 @@
 #limpar{text-decoration:underline}
 #lista{position:relative;display:block;margin:22px 0 0}
 #lista>*{position:absolute;margin:0}
-#lista article{border:1px solid #dadfd3;background:#fffefb;padding:16px;border-radius:16px;box-shadow:0 4px 14px #243e3109;scroll-margin-top:16px}
-#lista time:first-of-type{font:normal 22px Georgia;letter-spacing:-.03em;margin:10px 0 4px}
-#lista .registro{font-size:13px;color:#5d695f}
-#lista p{line-height:1.6;margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
-#lista .resumo{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
-#lista .leitura,#lista .excluir{display:block;padding:9px 0 3px;text-underline-offset:4px;font-size:15px}
-#lista .excluir{margin-top:14px;border-top:1px solid #e1e6de;width:100%;color:#87483c;text-align:left;font-size:14px;text-decoration:none}
-.miniatura{display:block;width:100%;padding:0;border-radius:10px;overflow:hidden;cursor:zoom-in;background:#f0f1ec}
-.miniatura img{height:auto;max-height:410px}
 #mais{display:block;margin:auto}
 #ampliar{background:#12261f;border:0;width:fit-content;max-width:96vw;max-height:96dvh;padding:10px;border-radius:15px}
 #ampliar::backdrop{background:#081c17ed}
@@ -39,4 +30,56 @@ body:has(dialog[open]){overflow:hidden}
   #filtros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
   #filtros input{padding:6px;width:100%}#filtros label{font-size:13px}
   .cabecalho{gap:6px}#editor{padding:20px}
+}
+
+/* O cartão-postal pertence à tela de entrada. */
+body:has(#acervo:not([hidden])) .hero{display:none}
+body:has(#acervo:not([hidden])) .wrap{width:auto;max-width:none;margin-inline:clamp(16px,1.6vw,36px)}
+body:has(#acervo:not([hidden])){background:#fffefa}
+.nav{height:62px}
+#status:empty{display:none}
+#sair,#periodo{font-weight:600;font-size:14px}
+.cabecalho{margin:16px 0;gap:12px}
+.cabecalho h2{margin-right:auto;font-size:30px}
+#periodo,#adicionar{border-radius:24px;min-height:42px;padding:10px 18px}
+#periodo{background:#edf1e9}
+#periodo[aria-expanded=true]{box-shadow:inset 0 0 0 2px var(--green)}
+#lista{margin:0}
+#lista article{background:transparent;border:none;box-shadow:none;overflow:visible;padding:0 0 6px;scroll-margin-top:12px;min-width:0}
+#lista .miniatura,#lista .capa{border-radius:16px;width:100%;display:block;padding:0;overflow:hidden}
+#lista .miniatura{background:transparent;cursor:zoom-in}
+#lista .miniatura img{display:block;width:100%;height:auto;max-height:none;transition:filter .18s}
+#lista .miniatura:hover img{filter:brightness(.91)}
+#lista .capa{display:grid;min-height:158px;aspect-ratio:1.38;background:radial-gradient(ellipse at top right,#57785f,transparent 75%),#1c4033}
+#lista .capa small{display:block}
+#lista time:first-of-type{font-size:16px;font-weight:600;line-height:1.3;display:block;margin:10px 40px 2px 5px}
+#lista .registro{display:block;margin:0 5px 6px;font-size:13px;line-height:1.4;color:#59665f}
+#lista p{line-height:1.45;margin:7px 5px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#lista .resumo{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#lista article.bilhete{padding:16px;border-radius:16px;background:#eaf0e6}
+#lista article.bilhete:nth-child(3n+2){background:#f5ecd8}
+#lista article.bilhete:nth-child(3n){background:#f2e6e0}
+#lista .bilhete p{font:19px/1.45 Georgia,serif}
+#lista .bilhete .resumo{-webkit-line-clamp:9}
+#lista .bilhete time:first-of-type{margin-top:0}
+#lista .leitura,#lista .excluir{padding:6px 5px;font-size:14px;font-weight:600;text-underline-offset:3px}
+#lista .opcoes-card{position:absolute;top:8px;right:8px;margin:0;padding:0;border:0;background:transparent}
+#lista .opcoes-card summary{display:grid;place-items:center;background:#fffefaf2;height:34px;width:34px;line-height:1;border-radius:50%;list-style:none;box-shadow:0 1px 5px #0001}
+.opcoes-card summary::-webkit-details-marker{display:none}
+#lista .opcoes-card[open]{z-index:3}
+#lista .excluir{position:absolute;right:0;top:38px;border-radius:10px;color:#91382d;background:white;width:max-content;box-shadow:0 4px 18px #0002;padding:12px;text-decoration:none}
+#carregando{text-align:center}
+@media(max-width:650px){
+  body:has(#acervo:not([hidden])) .wrap{margin-inline:10px}
+  .nav{height:52px}.brand{font-size:24px}
+  .cabecalho{margin:10px 0 14px;gap:6px}
+  .cabecalho h2{display:none}
+  #periodo,#adicionar{padding:9px 12px;font-size:14px}
+  #lista .capa{font-size:20px;min-height:135px}
+  #lista .bilhete p{font-size:17px}
+  #lista article.bilhete{padding:10px}
+  #lista time:first-of-type{font-size:14px;margin-right:0}
+  #lista .bilhete time:first-of-type{margin-right:28px}
+  #lista .opcoes-card summary{width:29px;height:29px}
+  #lista .registro{font-size:12px}
 }
