@@ -7,3 +7,36 @@
 .capa small{font:14px Arial,sans-serif}.grid time{margin-top:12px}.grid .registro{font-size:14px;color:#566257;margin:4px 0 12px}
 #opcao input{width:18px;height:18px;vertical-align:middle;accent-color:#214636;margin-right:6px}
 #aviso{font-size:14px}#confirmar .actions{flex-wrap:wrap}#confirmar .primary{margin:12px 0 0}
+.cabecalho,#filtros{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cabecalho{justify-content:space-between;margin:28px 0 16px}
+#filtros{max-width:none;align-items:end;background:#edf0e8;padding:15px 18px;border-radius:14px}
+#filtros label{margin:0;font-size:14px;min-width:0}
+#filtros input{margin:4px 0 0;font-size:16px;height:42px;min-width:0}
+#filtros button,#mais{padding:9px 18px;border-radius:9px;min-height:42px}
+#filtros .filtrar,#adicionar,#mais,#editor .primary{background:var(--green);color:white}
+#limpar{text-decoration:underline}
+#lista{position:relative;display:block;margin:22px 0 0}
+#lista>*{position:absolute;margin:0}
+#lista article{border:1px solid #dadfd3;background:#fffefb;padding:16px;border-radius:16px;box-shadow:0 4px 14px #243e3109;scroll-margin-top:16px}
+#lista time:first-of-type{font:normal 22px Georgia;letter-spacing:-.03em;margin:10px 0 4px}
+#lista .registro{font-size:13px;color:#5d695f}
+#lista p{line-height:1.6;margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#lista .resumo{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+#lista .leitura,#lista .excluir{display:block;padding:9px 0 3px;text-underline-offset:4px;font-size:15px}
+#lista .excluir{margin-top:14px;border-top:1px solid #e1e6de;width:100%;color:#87483c;text-align:left;font-size:14px;text-decoration:none}
+.miniatura{display:block;width:100%;padding:0;border-radius:10px;overflow:hidden;cursor:zoom-in;background:#f0f1ec}
+.miniatura img{height:auto;max-height:410px}
+#mais{display:block;margin:auto}
+#ampliar{background:#12261f;border:0;width:fit-content;max-width:96vw;max-height:96dvh;padding:10px;border-radius:15px}
+#ampliar::backdrop{background:#081c17ed}
+#fotoGrande{display:block;max-width:90vw;max-height:80dvh;object-fit:contain}
+#fecharFoto{display:block;margin:0 0 6px auto;color:white;padding:8px 12px}
+#editor .cross{font-size:26px}#editor input[type=file]{display:block;width:100%;margin-top:8px}
+#editor input,#editor textarea{font-size:16px}#erroNova{color:#93392d}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:600px){
+  .cabecalho h2{font-size:28px}#adicionar{font-size:14px;padding:11px}
+  #filtros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
+  #filtros input{padding:6px;width:100%}#filtros label{font-size:13px}
+  .cabecalho{gap:6px}#editor{padding:20px}
+}

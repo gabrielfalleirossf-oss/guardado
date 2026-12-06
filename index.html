@@ -1,11 +1,26 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Guardado · Mural privado</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="mural.css?v=2"><body>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Guardado · Mural privado</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="mural.css?v=3"><body>
 <header><div class="wrap nav"><div class="brand">Guardado</div><button hidden id="sair">Sair da conta</button></div></header>
 <main class="wrap"><section class="hero"><div class="intro"><div class="eyebrow"><span></span>ACERVO PARTICULAR</div><h1>Mural de <em>memórias</em></h1><p>Imagens e palavras, guardadas com a data da lembrança.</p></div><div class="art" aria-hidden="true"><div class="postcard"><div class="stamp"><img src="serra.webp" alt=""></div><div class="postfoot">GUARDADO</div></div></div></section>
 <p role="status" id="status"></p>
 <section id="entrada"><h2>Entrar no mural</h2><form id="login"><label>Seu e-mail<input type="email" name="email" required autocomplete="email"></label><label>Senha do mural<input type="password" name="senha" required autocomplete="current-password"></label><button class="primary">Entrar</button></form></section>
-<section id="acervo" hidden><h2>O acervo</h2><details><summary>Adicionar memória</summary><form id="nova"><label>Data da lembrança<input type="date" required name="dia"></label><label>Texto<textarea name="texto" rows="4" maxlength="5000"></textarea></label><label>Foto (opcional, até 2 MB)<input type="file" name="arquivo" accept="image/png,image/jpeg,image/webp"></label><label id="opcao" hidden><input type="checkbox" name="ocultar"> Ocultar foto até a confirmação</label>
+<section id="acervo" hidden><div class="cabecalho"><h2>O acervo</h2><button id="adicionar" class="primary">＋ Adicionar memória</button></div>
+<form id="filtros">
+  <label>Data da lembrança<input type="date" name="inicio"></label>
+  <label>Até<input type="date" name="fim"></label>
+  <button class="filtrar">Filtrar</button>
+  <button id="limpar" type="button">Limpar</button>
+</form>
+<div class="grid" id="lista"></div>
+<button id="mais" hidden>Carregar mais</button></section></main>
+<dialog id="ampliar" aria-label="Foto ampliada">
+  <button id="fecharFoto" autofocus>Fechar ×</button>
+  <img id="fotoGrande" alt="Foto ampliada da memória">
+</dialog>
+<dialog id="editor" aria-labelledby="novaTitulo">
+<button class="cross" id="fecharEditor" aria-label="Fechar">×</button>
+<h2 id="novaTitulo">Adicionar memória</h2><form id="nova"><label>Data da lembrança<input type="date" required name="dia"></label><label>Texto<textarea name="texto" rows="4" maxlength="5000"></textarea></label><label>Foto (opcional, até 2 MB)<input type="file" name="arquivo" accept="image/png,image/jpeg,image/webp"></label><label id="opcao" hidden><input type="checkbox" name="ocultar"> Ocultar foto até a confirmação</label>
 <p id="aviso" hidden>O texto fica visível. A foto só aparece depois de clicar em “Revelar memória”.</p>
-<button class="primary">Publicar memória</button></form></details><div class="grid" id="lista"></div><button id="mais" hidden>Carregar mais</button></section></main>
+<p id="erroNova" role="alert"></p><button class="primary">Publicar memória</button></form></dialog>
 <dialog id="confirmar" aria-labelledby="titulo">
   <h2 id="titulo">Revelar esta memória?</h2>
   <p>A foto ficará visível nesta tela até você ocultá-la ou sair.</p>
@@ -13,4 +28,4 @@
     <button value="cancelar" autofocus>Cancelar</button>
     <button value="revelar" class="primary">Revelar memória</button>
   </form>
-</dialog><script type="module" src="mural.js?v=2"></script></body></html>
+</dialog><script type="module" src="mural.js?v=3"></script></body></html>
